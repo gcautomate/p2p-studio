@@ -1,0 +1,12 @@
+# MergeKit video-model merge template — merged INTO the LTX base, never replacing it
+base_model: ltx-video-pro6000
+merge_method: linear
+models:
+  - model: ltx-video-pro6000
+    weight: 0.7
+  - model: wan2.2-cinematic   # example donor — swap per project canon
+    weight: 0.3
+parameters:
+  int8_mask: true
+dtype: bfloat16
+# min tier for merge execution: pro6000. a100 prohibited by DOCTRINE.md
